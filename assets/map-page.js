@@ -12,15 +12,15 @@
   });
   const plan = document.getElementById('map-plan');
   const surface = plan.closest('.map-surface'), viewport = plan.closest('.map-scroll');
-  const full = document.getElementById('zoom-full'), initialZoom = 1.25;
+  const full = document.getElementById('zoom-full'), initialZoom = 1.5;
   const minus = document.getElementById('zoom-minus'), plus = document.getElementById('zoom-plus');
-  const reset = document.getElementById('zoom-reset'), status = document.getElementById('zoom-status');
+  const status = document.getElementById('zoom-status');
   let zoom = initialZoom, priorScroll;
   function change(next) {
-    zoom = Math.min(2, Math.max(1, next));
+    zoom = Math.min(2.5, Math.max(1, next));
     plan.style.setProperty('--map-scale', zoom);
     minus.disabled = zoom === 1;
-    plus.disabled = zoom === 2;
+    plus.disabled = zoom === 2.5;
     status.textContent = `${Math.round(zoom * 100)}٪`;
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
   }
@@ -30,12 +30,12 @@
     document.body.classList.toggle('map-overview', active);
     document.querySelectorAll('.map-header,.reading').forEach(el => { el.inert = active; });
     full.setAttribute('aria-pressed', String(active));
-    full.title = active ? 'الخروج من ملء الشاشة' : 'ملء الشاشة';
+    full.title = active ? 'العودة إلى العرض المكبّر' : 'توسيع الخريطة';
+    full.setAttribute('aria-label', full.title);
     if (active) {
-      minus.disabled = plus.disabled = reset.disabled = true;
+      minus.disabled = plus.disabled = true;
       status.textContent = 'المخطط كاملًا';
     } else {
-      reset.disabled = false;
       change(zoom);
     }
     viewport.scrollTo(...(active ? [0, 0] : priorScroll));
@@ -50,6 +50,5 @@
   });
   plus.addEventListener('click', () => change(zoom + .25));
   minus.addEventListener('click', () => change(zoom - .25));
-  reset.addEventListener('click', () => change(initialZoom));
   change(initialZoom);
 })();

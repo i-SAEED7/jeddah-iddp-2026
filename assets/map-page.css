@@ -40,3 +40,18 @@ body{background:#f5f7fb}.map-scroll{background:#fcfdff}.map-surface{border-radiu
 .is-overview .map-pin:is(.consult,.expo,.activity) .booth-icon{width:clamp(22px,10cqw,34px);padding:4px;border-radius:7px}
 #zoom-full[aria-pressed=true]{background:#e9f7fa;outline-color:var(--moe-teal)}.sheet{border-block-start-color:var(--moe-teal);color:var(--moe-deep)}
 @media(prefers-reduced-motion:reduce){.map-pin:is(.consult,.expo,.activity) .booth-icon{transition:none}.map-pin:is(.consult,.expo,.activity):active .booth-icon{transform:none}}
+
+/* Standalone explorer: only the plan pans, keeping the toolbar in view. */
+.standalone-map main{max-width:1120px;padding:8px clamp(6px,2vw,20px) 28px}
+.standalone-map .map-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.standalone-map .map-header h1{font-size:clamp(18px,3.5vw,25px);margin:0}
+.standalone-map #map-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.standalone-map .map-controls{display:flex;flex-wrap:wrap-reverse;gap:4px 14px;padding:4px 8px;border-top:0;box-shadow:0 3px 12px #35137510;position:relative;z-index:2}
+.standalone-map .tools{margin-inline-start:auto;flex-wrap:nowrap;gap:3px}
+.standalone-map .tools button{background:#f0edf7;color:var(--moe-deep)}
+.standalone-map .tools #zoom-full{background:var(--moe-deep);color:#fff}
+.standalone-map .tools output{min-width:38px;white-space:nowrap}
+.standalone-map .map-scroll{height:calc(100svh - 106px);max-height:none;min-height:230px}
+.standalone-map .map-plan{width:calc(min(100%,660px)*var(--map-scale,1.5))}
+.standalone-map .is-overview .map-scroll{height:auto;min-height:0}
+.standalone-map .is-overview .map-plan{width:min(100cqw,calc(100cqh * 244 / 535))}
