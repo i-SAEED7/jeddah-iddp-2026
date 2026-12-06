@@ -1253,13 +1253,14 @@ body.reduce-motion [data-edge-tab],body.reduce-motion .edge-caption{transition:n
 </style>
 <style id="guide-glass-style">
 body #assistant-launch,body.portal-on-home #assistant-launch{top:var(--edge-top)}
-body:not(.contrast) #assistant-launch{background:linear-gradient(125deg,#7258a4bd,#218caa9e);color:#201044}
+body.portal-on-home #assistant-launch{top:calc(var(--edge-top) + 3 * (var(--edge-size) + clamp(5px,1.2vh,11px)))}
+body:not(.contrast) #assistant-launch{background:linear-gradient(125deg,#593d92de,#126072d9);color:#fff}
 body.dark:not(.contrast) #assistant-launch{background:linear-gradient(125deg,#351375d9,#126072d6);color:#fff}
 body:has(#attendance:not([hidden])) #portal-dock{display:none}
 @media(max-width:600px){body:not(.portal-on-home):has(#attendance:not([hidden])) .wrap{padding-inline-start:clamp(9px,3vw,18px)}}
 #attendance .attendance-home{display:inline-grid;place-items:center;width:44px;min-height:44px;padding:0}
 .attendance-home svg{width:22px;height:22px}
-@media(max-height:450px){body #assistant-launch,body.portal-on-home #assistant-launch{top:max(68px,env(safe-area-inset-top,0px))}}
+@media(max-height:450px){body #assistant-launch{top:max(68px,env(safe-area-inset-top,0px))}body.portal-on-home #assistant-launch{top:calc(max(68px,env(safe-area-inset-top,0px)) + 3 * (var(--edge-size) + 4px))}}
 body .wrap .branded-top .brand-lockup{margin-left:var(--edge-size)}
 body:not(.portal-on-home) .wrap{min-height:100svh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
 #portal-footer{margin-top:auto;padding-block-start:clamp(30px,6vh,80px)}
