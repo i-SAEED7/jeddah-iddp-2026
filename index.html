@@ -1259,6 +1259,7 @@ body:not(.portal-on-home) .wrap{min-height:100svh;display:flex;flex-direction:co
 #guide-nav-slot{margin-block:12px 16px}
 #guide-nav-slot #portal-dock{position:static;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;gap:5px;pointer-events:auto}
 #guide-nav-slot #portal-dock [data-edge-tab]{border-radius:14px;border-inline-end-width:1px;justify-content:center}
+#guide-nav-slot #portal-dock [data-edge-tab][aria-expanded=false] .edge-caption{display:none}
 #guide-nav-slot #portal-dock [data-edge-tab][aria-expanded=true]{justify-content:flex-start;width:min(170px,65vw)}
 .guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,22px);align-items:stretch}
 .guide-card{perspective:1100px;min-width:0}.guide-turn{display:grid;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,.75,.25,1)}
