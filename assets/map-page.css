@@ -55,3 +55,8 @@ body{background:#f5f7fb}.map-scroll{background:#fcfdff}.map-surface{border-radiu
 .standalone-map .map-plan{width:calc(min(100%,660px)*var(--map-scale,1.5))}
 .standalone-map .is-overview .map-scroll{height:auto;min-height:0}
 .standalone-map .is-overview .map-plan{width:min(100cqw,calc(100cqh * 244 / 535))}
+
+/* Center all hotspot cards with a slightly transparent glass surface. */
+.sheet{position:fixed;inset:0;margin:auto;width:min(calc(100% - 28px),600px);max-height:min(78svh,680px);overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,28px);border:1px solid #fffd;border-block-start:3px solid var(--moe-teal);border-radius:22px;background:#f8fbfff0;box-shadow:0 18px 58px #35137545;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.sheet::backdrop{background:#20144449}.map-attendance-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:11px;background:var(--moe-deep);color:#fff;padding:5px 18px;text-underline-offset:3px}
+@media(forced-colors:active){.sheet{background:Canvas;border:2px solid CanvasText}}
