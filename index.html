@@ -1237,7 +1237,12 @@ body.portal-on-home .wrap{padding-bottom:calc(16px + env(safe-area-inset-bottom,
 .edge-caption{opacity:0;transition:opacity .2s;font-size:.9rem;font-weight:700;pointer-events:none;}
 [data-edge-tab][aria-expanded=true] .edge-caption{opacity:1;}
 body #assistant-launch,body.portal-on-home #assistant-launch{inset:var(--edge-top) auto auto env(safe-area-inset-left,0px);z-index:9;direction:ltr;justify-content:flex-start;border:1px solid var(--edge-rule);border-left:0;border-radius:0 18px 18px 0;box-shadow:3px 4px 12px #35137524;}
-body:not(.contrast) #assistant-launch{background:#351375;color:#fff;}
+/* Match the original bottom dock's glass on each edge tab. */
+:root{--edge-glass:linear-gradient(165deg,#ffffffad,#ffffff61);--edge-glass-border:#fffd;--edge-glass-shadow:0 0 0 1px #5541771a,0 7px 20px #38297215,inset 0 1px #fffd}
+body.dark{--edge-glass:#151d35be;--edge-glass-border:#a7b5d659;--edge-glass-shadow:0 7px 20px #0002,inset 0 1px #a7b5d64d}
+body:not(.contrast) #portal-dock [data-edge-tab],body:not(.contrast) #assistant-launch{background:var(--edge-glass);border-color:var(--edge-glass-border);box-shadow:var(--edge-glass-shadow);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+body:not(.contrast) #assistant-launch{color:var(--purple)}
+body.dark:not(.contrast) #assistant-launch{color:var(--ink)}
 #assistant-launch .edge-caption{direction:rtl;}
 #portal-dock [data-edge-tab]:focus-visible,#assistant-launch:focus-visible{outline:3px solid currentColor;outline-offset:-4px;}
 body.contrast #portal-dock [data-edge-tab],body.contrast #assistant-launch{background:var(--paper);color:var(--ink);border:2px solid currentColor;box-shadow:none;}
